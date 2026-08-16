@@ -1,0 +1,74 @@
+[
+  {
+    "id": "c1",
+    "name": "Sarah J.",
+    "age": 26,
+    "city": "San Francisco",
+    "goal": "Muscle Gain",
+    "experience": "Intermediate",
+    "preferred_time": "Morning",
+    "workout_types": ["Strength Training", "HIIT"],
+    "gym_name": "Gold's Gym Downtown",
+    "bio": "Lifts before work, loves progressive overload and clean form checks."
+  },
+  {
+    "id": "c2",
+    "name": "Jordan Smith",
+    "age": 29,
+    "city": "San Francisco",
+    "goal": "General",
+    "experience": "Advanced",
+    "preferred_time": "Evening",
+    "workout_types": ["Powerlifting", "Strength Training"],
+    "gym_name": "Iron Temple",
+    "bio": "Powerlifting-focused, big on accountability and consistent PRs."
+  },
+  {
+    "id": "c3",
+    "name": "Maya Chen",
+    "age": 24,
+    "city": "San Francisco",
+    "goal": "Weight Loss",
+    "experience": "Beginner",
+    "preferred_time": "Morning",
+    "workout_types": ["Cardio", "Yoga", "Running"],
+    "gym_name": "Gold's Gym Downtown",
+    "bio": "New to structured training, wants a patient and encouraging partner."
+  },
+  {
+    "id": "c4",
+    "name": "Diego Alvarez",
+    "age": 31,
+    "city": "San Francisco",
+    "goal": "Muscle Gain",
+    "experience": "Intermediate",
+    "preferred_time": "Evening",
+    "workout_types": ["Strength Training", "CrossFit"],
+    "gym_name": "CrossFit South Bay",
+    "bio": "CrossFit convert, likes high-intensity group-style sessions."
+  },
+  {
+    "id": "c5",
+    "name": "Priya Nair",
+    "age": 27,
+    "city": "San Francisco",
+    "goal": "Running",
+    "experience": "Intermediate",
+    "preferred_time": "Morning",
+    "workout_types": ["Running", "HIIT"],
+    "gym_name": "N/A - Outdoor",
+    "bio": "Training for a half-marathon, wants a running partner for morning miles."
+  },
+  {
+    "id": "c6",
+    "name": "Marcus Lee",
+    "age": 23,
+    "city": "San Francisco",
+    "goal": "General",
+    "experience": "Beginner",
+    "preferred_time": "Afternoon",
+    "workout_types": ["Strength Training", "Cardio"],
+    "gym_name": "Gold's Gym Downtown",
+    "bio": "Just starting his fitness journey, looking for someone to keep him consistent."
+  }
+]

@@ -1,0 +1,584 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>GymMatch AI - Join the Elite</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700;800&amp;family=Geist:wght@400;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "surface-container-high": "#2a2a2a",
+                        "surface-container-lowest": "#0e0e0e",
+                        "on-secondary-fixed": "#002113",
+                        "secondary-fixed": "#6ffbbe",
+                        "primary-container": "#4d8eff",
+                        "on-tertiary-container": "#461f00",
+                        "tertiary-container": "#df7412",
+                        "outline": "#8c909f",
+                        "on-tertiary-fixed-variant": "#723600",
+                        "on-background": "#e5e2e1",
+                        "secondary-fixed-dim": "#4edea3",
+                        "on-error-container": "#ffdad6",
+                        "error": "#ffb4ab",
+                        "surface-container-highest": "#353534",
+                        "primary-fixed-dim": "#adc6ff",
+                        "on-surface-variant": "#c2c6d6",
+                        "background": "#0D0D0D",
+                        "inverse-primary": "#005ac2",
+                        "on-secondary-fixed-variant": "#005236",
+                        "on-primary-fixed": "#001a42",
+                        "inverse-on-surface": "#313030",
+                        "outline-variant": "#424754",
+                        "on-secondary": "#003824",
+                        "surface-dim": "#131313",
+                        "on-surface": "#e5e2e1",
+                        "tertiary-fixed-dim": "#ffb786",
+                        "secondary-container": "#00a572",
+                        "secondary": "#4edea3",
+                        "primary-fixed": "#d8e2ff",
+                        "surface": "#131313",
+                        "primary": "#adc6ff",
+                        "on-primary-container": "#00285d",
+                        "on-primary-fixed-variant": "#004395",
+                        "tertiary-fixed": "#ffdcc6",
+                        "on-primary": "#002e6a",
+                        "error-container": "#93000a",
+                        "tertiary": "#ffb786",
+                        "surface-container-low": "#1c1b1b",
+                        "on-secondary-container": "#00311f",
+                        "surface-variant": "#353534",
+                        "surface-bright": "#393939",
+                        "on-tertiary-fixed": "#311400",
+                        "surface-tint": "#adc6ff",
+                        "on-error": "#690005",
+                        "inverse-surface": "#e5e2e1",
+                        "on-tertiary": "#502400",
+                        "surface-container": "#201f1f"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px",
+                        "glass": "20px"
+                    },
+                    "spacing": {
+                        "margin-desktop": "40px",
+                        "gutter": "16px",
+                        "margin-mobile": "20px",
+                        "container-max": "1200px",
+                        "unit": "4px"
+                    },
+                    "fontFamily": {
+                        "body-md": ["Inter"],
+                        "data-point": ["Geist"],
+                        "label-caps": ["Geist"],
+                        "headline-lg": ["Inter"],
+                        "display-lg": ["Inter"],
+                        "headline-lg-mobile": ["Inter"]
+                    },
+                    "fontSize": {
+                        "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                        "data-point": ["24px", {"lineHeight": "32px", "fontWeight": "700"}],
+                        "label-caps": ["12px", {"lineHeight": "16px", "letterSpacing": "0.1em", "fontWeight": "600"}],
+                        "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "700"}],
+                        "display-lg": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "800"}],
+                        "headline-lg-mobile": ["28px", {"lineHeight": "34px", "fontWeight": "700"}]
+                    },
+                    "animation": {
+                        "float": "float 6s ease-in-out infinite",
+                        "slide-up": "slideUp 0.6s cubic-bezier(0.22, 1, 0.36, 1) forwards",
+                        "fade-in": "fadeIn 0.6s ease-out forwards"
+                    },
+                    "keyframes": {
+                        "float": {
+                            "0%, 100%": { transform: "translateY(0) scale(1)" },
+                            "50%": { transform: "translateY(-20px) scale(1.05)" }
+                        },
+                        "slideUp": {
+                            "0%": { opacity: "0", transform: "translateY(40px)" },
+                            "100%": { opacity: "1", transform: "translateY(0)" }
+                        },
+                        "fadeIn": {
+                            "0%": { opacity: "0" },
+                            "100%": { opacity: "1" }
+                        }
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        .glass-card {
+            background: rgba(18, 18, 18, 0.7);
+            backdrop-filter: blur(24px);
+            -webkit-backdrop-filter: blur(24px);
+            border: 1px solid rgba(173, 198, 255, 0.1);
+        }
+        .step-transition {
+            transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .hidden-step {
+            display: none;
+            opacity: 0;
+            transform: translateX(20px);
+        }
+        .active-step {
+            display: block;
+            opacity: 1;
+            transform: translateX(0);
+        }
+        input:focus, select:focus, textarea:focus {
+            outline: none;
+            border-color: #adc6ff;
+            box-shadow: 0 0 12px rgba(173, 198, 255, 0.3);
+        }
+        .glow-btn {
+            box-shadow: 0 0 20px rgba(173, 198, 255, 0.4);
+        }
+        .glow-btn-secondary {
+            box-shadow: 0 0 20px rgba(78, 222, 163, 0.4);
+        }
+        .bg-shader {
+            background: radial-gradient(circle at center, #1a1a1a 0%, #0d0d0d 100%);
+            overflow: hidden;
+        }
+        /* Custom Switch */
+        .toggle-checkbox:checked + .toggle-label {
+            background-color: #4edea3;
+        }
+        .toggle-checkbox:checked + .toggle-label:after {
+            transform: translateX(1.25rem);
+        }
+        .toggle-label:after {
+            content: "";
+            position: absolute;
+            top: 2px;
+            left: 2px;
+            width: 1.25rem;
+            height: 1.25rem;
+            background: white;
+            border-radius: 99px;
+            transition: transform 0.2s ease-in-out;
+        }
+    </style>
+<style>
+        body {
+            min-height: max(884px, 100dvh);
+        }
+    </style>
+</head>
+<body class="bg-background text-on-background font-body-md min-h-screen overflow-x-hidden">
+<!-- Background Layer -->
+<div class="fixed inset-0 z-[-2] bg-shader">
+<!-- Animation Placeholder simulated by CSS -->
+<div class="absolute inset-0 opacity-30">
+<div class="absolute top-1/4 left-1/4 w-96 h-96 bg-primary/20 blur-[120px] rounded-full animate-float"></div>
+<div class="absolute bottom-1/4 right-1/4 w-80 h-80 bg-secondary/15 blur-[100px] rounded-full animate-float" style="animation-delay: -2s"></div>
+</div>
+</div>
+<!-- Header / TopAppBar -->
+<header class="fixed top-0 w-full z-50 flex justify-between items-center px-margin-mobile h-16 bg-background/80 backdrop-blur-xl border-b border-primary/20">
+<button class="p-2 hover:bg-surface-variant/10 rounded-full transition-colors active:scale-95 duration-150" id="header-back-btn" onclick="prevStep()">
+<span class="material-symbols-outlined text-primary">arrow_back</span>
+</button>
+<span class="text-headline-lg-mobile font-headline-lg-mobile font-extrabold text-primary tracking-tighter">GymMatch AI</span>
+<div class="w-10 h-10 rounded-full bg-surface-variant/20 flex items-center justify-center">
+<span class="material-symbols-outlined text-on-surface-variant">person</span>
+</div>
+</header>
+<main class="pt-24 pb-32 px-margin-mobile max-w-lg mx-auto opacity-0 animate-slide-up">
+<!-- Progress Indicator -->
+<div class="mb-8">
+<div class="flex justify-between items-end mb-2">
+<span class="font-label-caps text-label-caps text-primary uppercase tracking-widest" id="step-label">Step 1 of 4</span>
+<span class="font-label-caps text-label-caps text-on-surface-variant" id="step-name">Personal Information</span>
+</div>
+<div class="h-1.5 w-full bg-surface-variant/30 rounded-full overflow-hidden">
+<div class="h-full bg-primary transition-all duration-500 ease-out" id="progress-bar" style="width: 25%"></div>
+</div>
+</div>
+<form id="onboarding-form" onsubmit="return false">
+<!-- Step 1: Personal Info -->
+<section class="active-step step-transition space-y-6" id="step-1">
+<div class="glass-card p-6 rounded-glass">
+<h2 class="font-headline-lg-mobile text-headline-lg-mobile mb-4">Welcome, Athlete</h2>
+<p class="text-on-surface-variant mb-6">Let's start with the basics to build your profile.</p>
+<div class="space-y-4">
+<div>
+<label class="font-label-caps text-label-caps block mb-1 text-on-surface-variant uppercase">Full Name</label>
+<input class="w-full bg-surface-container-low border border-outline-variant rounded-lg p-3 text-on-surface placeholder:text-on-surface-variant/40" placeholder="John Doe" type="text" id="reg-name"/>
+</div>
+<div>
+<label class="font-label-caps text-label-caps block mb-1 text-on-surface-variant uppercase">Email Address</label>
+<input class="w-full bg-surface-container-low border border-outline-variant rounded-lg p-3 text-on-surface" placeholder="john@example.com" type="email" id="reg-email"/>
+</div>
+<div class="grid grid-cols-2 gap-4">
+<div>
+<label class="font-label-caps text-label-caps block mb-1 text-on-surface-variant uppercase">Password</label>
+<input class="w-full bg-surface-container-low border border-outline-variant rounded-lg p-3 text-on-surface" placeholder="••••••••" type="password" id="reg-password"/>
+</div>
+<div>
+<label class="font-label-caps text-label-caps block mb-1 text-on-surface-variant uppercase">Confirm</label>
+<input class="w-full bg-surface-container-low border border-outline-variant rounded-lg p-3 text-on-surface" placeholder="••••••••" type="password" id="reg-confirm"/>
+</div>
+</div>
+<div class="grid grid-cols-2 gap-4">
+<div>
+<label class="font-label-caps text-label-caps block mb-1 text-on-surface-variant uppercase">Age</label>
+<input class="w-full bg-surface-container-low border border-outline-variant rounded-lg p-3 text-on-surface" placeholder="25" type="number" id="reg-age"/>
+</div>
+<div>
+<label class="font-label-caps text-label-caps block mb-1 text-on-surface-variant uppercase">Gender</label>
+<select class="w-full bg-surface-container-low border border-outline-variant rounded-lg p-3 text-on-surface appearance-none" id="reg-gender">
+<option>Male</option>
+<option>Female</option>
+<option>Non-binary</option>
+<option>Prefer not to say</option>
+</select>
+</div>
+</div>
+<div>
+<label class="font-label-caps text-label-caps block mb-1 text-on-surface-variant uppercase">City</label>
+<input class="w-full bg-surface-container-low border border-outline-variant rounded-lg p-3 text-on-surface" placeholder="San Francisco" type="text" id="reg-city"/>
+</div>
+</div>
+</div>
+</section>
+<!-- Step 2: Fitness Profile -->
+<section class="hidden-step step-transition space-y-6" id="step-2">
+<div class="glass-card p-6 rounded-glass">
+<h2 class="font-headline-lg-mobile text-headline-lg-mobile mb-4">Your Physique</h2>
+<p class="text-on-surface-variant mb-6">AI needs these metrics for accurate matching and performance tracking.</p>
+<div class="space-y-6">
+<div class="grid grid-cols-2 gap-4">
+<div>
+<label class="font-label-caps text-label-caps block mb-1 text-on-surface-variant uppercase">Height (cm)</label>
+<input class="w-full bg-surface-container-low border border-outline-variant rounded-lg p-3 text-on-surface" placeholder="180" type="number" id="reg-height"/>
+</div>
+<div>
+<label class="font-label-caps text-label-caps block mb-1 text-on-surface-variant uppercase">Weight (kg)</label>
+<input class="w-full bg-surface-container-low border border-outline-variant rounded-lg p-3 text-on-surface" placeholder="75" type="number" id="reg-weight"/>
+</div>
+</div>
+<div>
+<label class="font-label-caps text-label-caps block mb-3 text-on-surface-variant uppercase">Fitness Goal</label>
+<div class="grid grid-cols-2 gap-3">
+<button class="goal-opt p-4 rounded-xl border border-outline-variant bg-surface-container-low text-left transition-all hover:bg-primary/10" onclick="selectItem(this, 'goal')" type="button">
+<span class="block font-bold">Weight Loss</span>
+</button>
+<button class="goal-opt p-4 rounded-xl border border-outline-variant bg-surface-container-low text-left transition-all hover:bg-primary/10" onclick="selectItem(this, 'goal')" type="button">
+<span class="block font-bold">Muscle Gain</span>
+</button>
+<button class="goal-opt p-4 rounded-xl border border-outline-variant bg-surface-container-low text-left transition-all hover:bg-primary/10" onclick="selectItem(this, 'goal')" type="button">
+<span class="block font-bold">Running</span>
+</button>
+<button class="goal-opt p-4 rounded-xl border border-outline-variant bg-surface-container-low text-left transition-all hover:bg-primary/10" onclick="selectItem(this, 'goal')" type="button">
+<span class="block font-bold">General</span>
+</button>
+</div>
+</div>
+<div>
+<label class="font-label-caps text-label-caps block mb-3 text-on-surface-variant uppercase">Experience Level</label>
+<div class="flex p-1 bg-surface-container-low rounded-xl border border-outline-variant">
+<button class="exp-opt flex-1 p-3 rounded-lg text-sm font-bold transition-all" onclick="selectItem(this, 'exp')" type="button">Beginner</button>
+<button class="exp-opt flex-1 p-3 rounded-lg text-sm font-bold transition-all" onclick="selectItem(this, 'exp')" type="button">Intermediate</button>
+<button class="exp-opt flex-1 p-3 rounded-lg text-sm font-bold transition-all" onclick="selectItem(this, 'exp')" type="button">Advanced</button>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Step 3: Workout Preferences -->
+<section class="hidden-step step-transition space-y-6" id="step-3">
+<div class="glass-card p-6 rounded-glass">
+<h2 class="font-headline-lg-mobile text-headline-lg-mobile mb-4">Training Style</h2>
+<p class="text-on-surface-variant mb-6">When and how do you like to sweat?</p>
+<div class="space-y-6">
+<div>
+<label class="font-label-caps text-label-caps block mb-3 text-on-surface-variant uppercase">Preferred Time</label>
+<div class="flex gap-2">
+<button class="time-opt flex-1 py-3 rounded-full border border-outline-variant bg-surface-container-low text-sm font-bold transition-all" onclick="selectItem(this, 'time')" type="button">Morning</button>
+<button class="time-opt flex-1 py-3 rounded-full border border-outline-variant bg-surface-container-low text-sm font-bold transition-all" onclick="selectItem(this, 'time')" type="button">Afternoon</button>
+<button class="time-opt flex-1 py-3 rounded-full border border-outline-variant bg-surface-container-low text-sm font-bold transition-all" onclick="selectItem(this, 'time')" type="button">Evening</button>
+</div>
+</div>
+<div>
+<label class="font-label-caps text-label-caps block mb-3 text-on-surface-variant uppercase">Workout Types</label>
+<div class="flex flex-wrap gap-2">
+<button class="chip cursor-pointer px-4 py-2 rounded-full border border-outline-variant bg-surface-container-low text-sm hover:border-primary transition-all" onclick="toggleChip(this)">Strength Training</button>
+<button class="chip cursor-pointer px-4 py-2 rounded-full border border-outline-variant bg-surface-container-low text-sm hover:border-primary transition-all" onclick="toggleChip(this)">Running</button>
+<button class="chip cursor-pointer px-4 py-2 rounded-full border border-outline-variant bg-surface-container-low text-sm hover:border-primary transition-all" onclick="toggleChip(this)">Cardio</button>
+<button class="chip cursor-pointer px-4 py-2 rounded-full border border-outline-variant bg-surface-container-low text-sm hover:border-primary transition-all" onclick="toggleChip(this)">Yoga</button>
+<button class="chip cursor-pointer px-4 py-2 rounded-full border border-outline-variant bg-surface-container-low text-sm hover:border-primary transition-all" onclick="toggleChip(this)">CrossFit</button>
+<button class="chip cursor-pointer px-4 py-2 rounded-full border border-outline-variant bg-surface-container-low text-sm hover:border-primary transition-all" onclick="toggleChip(this)">HIIT</button>
+<button class="chip cursor-pointer px-4 py-2 rounded-full border border-outline-variant bg-surface-container-low text-sm hover:border-primary transition-all" onclick="toggleChip(this)">Powerlifting</button>
+</div>
+</div>
+<div>
+<label class="font-label-caps text-label-caps block mb-1 text-on-surface-variant uppercase">Gym Name (Optional)</label>
+<input class="w-full bg-surface-container-low border border-outline-variant rounded-lg p-3 text-on-surface" placeholder="Gold's Gym Downtown" type="text" id="reg-gym"/>
+</div>
+</div>
+</div>
+</section>
+<!-- Step 4: AI Matching Preferences -->
+<section class="hidden-step step-transition space-y-6" id="step-4">
+<div class="glass-card p-6 rounded-glass">
+<h2 class="font-headline-lg-mobile text-headline-lg-mobile mb-4">Matching Filters</h2>
+<p class="text-on-surface-variant mb-6">Fine-tune how our AI connects you with partners.</p>
+<div class="space-y-6">
+<div>
+<div class="flex justify-between items-center mb-2">
+<label class="font-label-caps text-label-caps text-on-surface-variant uppercase">Age Preference</label>
+<span class="text-secondary font-bold font-data-point" id="age-val">18-35</span>
+</div>
+<input class="w-full h-2 bg-surface-variant/30 rounded-lg appearance-none cursor-pointer accent-secondary" max="60" min="18" oninput="updateRange(this, 'age-val')" type="range" value="35"/>
+</div>
+<div>
+<div class="flex justify-between items-center mb-2">
+<label class="font-label-caps text-label-caps text-on-surface-variant uppercase">Max Distance</label>
+<span class="text-secondary font-bold font-data-point" id="dist-val">10 km</span>
+</div>
+<input class="w-full h-2 bg-surface-variant/30 rounded-lg appearance-none cursor-pointer accent-secondary" max="20" min="1" oninput="updateRange(this, 'dist-val', ' km')" type="range" value="10"/>
+</div>
+<div class="space-y-4">
+<label class="font-label-caps text-label-caps block text-on-surface-variant uppercase mb-2">Match Based On</label>
+<div class="flex items-center justify-between p-3 rounded-lg bg-surface-container-low border border-outline-variant">
+<span>Same Goals</span>
+<div class="relative inline-block w-10 mr-2 align-middle select-none transition duration-200 ease-in">
+<input checked="" class="toggle-checkbox absolute block w-6 h-6 rounded-full bg-white border-4 appearance-none cursor-pointer" id="toggle-goals" name="toggle" type="checkbox"/>
+<label class="toggle-label block overflow-hidden h-6 rounded-full bg-outline-variant cursor-pointer" for="toggle-goals"></label>
+</div>
+</div>
+<div class="flex items-center justify-between p-3 rounded-lg bg-surface-container-low border border-outline-variant">
+<span>Similar Schedule</span>
+<div class="relative inline-block w-10 mr-2 align-middle select-none transition duration-200 ease-in">
+<input checked="" class="toggle-checkbox absolute block w-6 h-6 rounded-full bg-white border-4 appearance-none cursor-pointer" id="toggle-schedule" name="toggle" type="checkbox"/>
+<label class="toggle-label block overflow-hidden h-6 rounded-full bg-outline-variant cursor-pointer" for="toggle-schedule"></label>
+</div>
+</div>
+<div class="flex items-center justify-between p-3 rounded-lg bg-surface-container-low border border-outline-variant">
+<span>Same Gym</span>
+<div class="relative inline-block w-10 mr-2 align-middle select-none transition duration-200 ease-in">
+<input class="toggle-checkbox absolute block w-6 h-6 rounded-full bg-white border-4 appearance-none cursor-pointer" id="toggle-gym" name="toggle" type="checkbox"/>
+<label class="toggle-label block overflow-hidden h-6 rounded-full bg-outline-variant cursor-pointer" for="toggle-gym"></label>
+</div>
+</div>
+<div class="flex items-center justify-between p-3 rounded-lg bg-surface-container-low border border-outline-variant">
+<span>Similar Experience</span>
+<div class="relative inline-block w-10 mr-2 align-middle select-none transition duration-200 ease-in">
+<input class="toggle-checkbox absolute block w-6 h-6 rounded-full bg-white border-4 appearance-none cursor-pointer" id="toggle-exp" name="toggle" type="checkbox"/>
+<label class="toggle-label block overflow-hidden h-6 rounded-full bg-outline-variant cursor-pointer" for="toggle-exp"></label>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+</form>
+</main>
+<!-- Bottom Navigation Shell -->
+<nav class="fixed bottom-0 w-full z-50 flex justify-around items-center px-4 pb-8 pt-4 bg-background/90 backdrop-blur-2xl border-t border-primary/10 shadow-2xl shadow-primary/20">
+<button class="flex-1 max-w-[140px] py-4 rounded-full border border-outline-variant text-on-surface font-bold hover:bg-surface-variant/10 transition-all opacity-50 cursor-not-allowed" id="prev-btn" onclick="prevStep()">
+            Previous
+        </button>
+<button class="flex-1 max-w-[240px] py-4 ml-4 rounded-full bg-primary text-on-primary font-bold shadow-lg shadow-primary/40 active:scale-95 transition-all glow-btn" id="next-btn" onclick="nextStep()">
+            Continue
+        </button>
+</nav>
+<script src="script.js"></script>
+<script>
+        let currentStep = 1;
+        const totalSteps = 4;
+        const stepNames = ["Personal Information", "Fitness Profile", "Workout Preferences", "AI Matching Preferences"];
+
+        // Track selections made via the custom button/chip UI (these aren't
+        // real <input> elements, so we mirror their state here).
+        const regState = {
+            goal: null,
+            experience: null,
+            preferredTime: null,
+            workoutTypes: []
+        };
+
+        function updateUI() {
+            // Update Visibility
+            for (let i = 1; i <= totalSteps; i++) {
+                const el = document.getElementById(`step-${i}`);
+                if (i === currentStep) {
+                    el.classList.remove('hidden-step');
+                    el.classList.add('active-step');
+                } else {
+                    el.classList.add('hidden-step');
+                    el.classList.remove('active-step');
+                }
+            }
+
+            // Update Progress
+            const progress = (currentStep / totalSteps) * 100;
+            document.getElementById('progress-bar').style.width = `${progress}%`;
+            document.getElementById('step-label').textContent = `Step ${currentStep} of ${totalSteps}`;
+            document.getElementById('step-name').textContent = stepNames[currentStep - 1];
+
+            // Update Nav Buttons
+            const prevBtn = document.getElementById('prev-btn');
+            const nextBtn = document.getElementById('next-btn');
+            const headerBackBtn = document.getElementById('header-back-btn');
+
+            if (currentStep === 1) {
+                prevBtn.classList.add('opacity-50', 'cursor-not-allowed');
+                prevBtn.disabled = true;
+                headerBackBtn.style.visibility = 'hidden';
+            } else {
+                prevBtn.classList.remove('opacity-50', 'cursor-not-allowed');
+                prevBtn.disabled = false;
+                headerBackBtn.style.visibility = 'visible';
+            }
+
+            if (currentStep === totalSteps) {
+                nextBtn.textContent = 'Create My Account';
+                nextBtn.classList.add('bg-secondary', 'text-on-secondary', 'glow-btn-secondary');
+                nextBtn.classList.remove('bg-primary', 'text-on-primary', 'glow-btn');
+            } else {
+                nextBtn.textContent = 'Continue';
+                nextBtn.classList.add('bg-primary', 'text-on-primary', 'glow-btn');
+                nextBtn.classList.remove('bg-secondary', 'text-on-secondary', 'glow-btn-secondary');
+            }
+
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        async function nextStep() {
+            if (currentStep < totalSteps) {
+                currentStep++;
+                updateUI();
+            } else {
+                // Final Submit -> real backend call
+                const nextBtn = document.getElementById('next-btn');
+                nextBtn.disabled = true;
+                nextBtn.innerHTML = '<span class="material-symbols-outlined animate-spin text-xl">progress_activity</span> Syncing...';
+
+                const password = document.getElementById('reg-password').value;
+                const confirm = document.getElementById('reg-confirm').value;
+                if (password !== confirm) {
+                    alert('Passwords do not match.');
+                    nextBtn.disabled = false;
+                    nextBtn.textContent = 'Create My Account';
+                    return;
+                }
+
+                const payload = {
+                    name: document.getElementById('reg-name').value.trim(),
+                    email: document.getElementById('reg-email').value.trim(),
+                    password: password,
+                    age: parseInt(document.getElementById('reg-age').value) || null,
+                    gender: document.getElementById('reg-gender').value,
+                    city: document.getElementById('reg-city').value.trim(),
+                    height_cm: parseInt(document.getElementById('reg-height').value) || null,
+                    weight_kg: parseInt(document.getElementById('reg-weight').value) || null,
+                    goal: regState.goal,
+                    experience: regState.experience,
+                    preferred_time: regState.preferredTime,
+                    workout_types: regState.workoutTypes,
+                    gym_name: document.getElementById('reg-gym').value.trim(),
+                    age_pref_max: parseInt(document.getElementById('age-val').textContent.split('-')[1]) || 35,
+                    distance_max: parseInt(document.getElementById('dist-val').textContent) || 10,
+                    match_on: {
+                        same_goals: document.getElementById('toggle-goals').checked,
+                        similar_schedule: document.getElementById('toggle-schedule').checked,
+                        same_gym: document.getElementById('toggle-gym').checked,
+                        similar_experience: document.getElementById('toggle-exp').checked
+                    }
+                };
+
+                try {
+                    const data = await apiFetch('/api/register', {
+                        method: 'POST',
+                        body: JSON.stringify(payload)
+                    });
+                    saveSession(data.token, data.name);
+                    window.location.href = "dashboard.html";
+                } catch (err) {
+                    alert(err.message || 'Registration failed. Please try again.');
+                    nextBtn.disabled = false;
+                    nextBtn.textContent = 'Create My Account';
+                }
+            }
+        }
+
+        function prevStep() {
+            if (currentStep > 1) {
+                currentStep--;
+                updateUI();
+            }
+        }
+
+        function selectItem(btn, group) {
+            const opts = document.querySelectorAll(`.${group}-opt`);
+            opts.forEach(opt => {
+                opt.classList.remove('border-primary', 'bg-primary/20', 'text-primary', 'bg-secondary/20', 'text-secondary', 'border-secondary', 'bg-secondary', 'text-on-secondary');
+                if (group === 'exp') {
+                    opt.classList.remove('bg-secondary', 'text-on-secondary');
+                } else {
+                    opt.classList.add('border-outline-variant', 'bg-surface-container-low');
+                }
+            });
+            
+            if (group === 'exp') {
+                btn.classList.add('bg-secondary', 'text-on-secondary');
+            } else {
+                btn.classList.add('border-primary', 'bg-primary/20', 'text-primary');
+                btn.classList.remove('border-outline-variant', 'bg-surface-container-low');
+            }
+
+            // Mirror the visual selection into state
+            const label = btn.textContent.trim();
+            if (group === 'goal') regState.goal = label;
+            if (group === 'exp') regState.experience = label;
+            if (group === 'time') regState.preferredTime = label;
+        }
+
+        function toggleChip(chip) {
+            const label = chip.textContent.trim();
+            if (chip.classList.contains('border-primary')) {
+                chip.classList.remove('border-primary', 'bg-primary/20', 'text-primary');
+                chip.classList.add('border-outline-variant', 'bg-surface-container-low');
+                regState.workoutTypes = regState.workoutTypes.filter(t => t !== label);
+            } else {
+                chip.classList.add('border-primary', 'bg-primary/20', 'text-primary');
+                chip.classList.remove('border-outline-variant', 'bg-surface-container-low');
+                if (!regState.workoutTypes.includes(label)) {
+                    regState.workoutTypes.push(label);
+                }
+            }
+        }
+
+        function updateRange(input, targetId, suffix = '') {
+            const valEl = document.getElementById(targetId);
+            if(targetId === 'age-val') {
+                valEl.textContent = `18-${input.value}`;
+            } else {
+                valEl.textContent = input.value + suffix;
+            }
+        }
+
+        // Initialize defaults
+        document.addEventListener('DOMContentLoaded', () => {
+            updateUI();
+            // Select first items by default
+            const firstGoal = document.querySelector('.goal-opt');
+            if (firstGoal) selectItem(firstGoal, 'goal');
+            const midExp = document.querySelectorAll('.exp-opt')[1];
+            if (midExp) selectItem(midExp, 'exp');
+            const morning = document.querySelector('.time-opt');
+            if (morning) selectItem(morning, 'time');
+        });
+    </script>
+</body></html>

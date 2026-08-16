@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>GymMatch AI | Find Your Performance Partner</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&amp;family=Geist:wght@400;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+        .glass-card {
+            background: rgba(18, 18, 18, 0.7);
+            backdrop-filter: blur(24px);
+            border: 1px solid rgba(173, 198, 255, 0.1);
+        }
+        .glow-border:hover {
+            border-color: rgba(173, 198, 255, 0.4);
+            box-shadow: 0 0 20px rgba(173, 198, 255, 0.15);
+        }
+        .text-gradient {
+            background: linear-gradient(135deg, #adc6ff 0%, #4edea3 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .step-line::before {
+            content: '';
+            position: absolute;
+            left: 20px;
+            top: 40px;
+            bottom: 0;
+            width: 2px;
+            background: linear-gradient(to bottom, #adc6ff 0%, rgba(173, 198, 255, 0.1) 100%);
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+    </style>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "on-surface-variant": "#c2c6d6",
+                      "on-primary": "#002e6a",
+                      "primary": "#adc6ff",
+                      "inverse-surface": "#e5e2e1",
+                      "primary-fixed": "#d8e2ff",
+                      "tertiary-fixed": "#ffdcc6",
+                      "on-tertiary-container": "#461f00",
+                      "secondary-fixed-dim": "#4edea3",
+                      "on-tertiary-fixed": "#311400",
+                      "surface-bright": "#393939",
+                      "on-surface": "#e5e2e1",
+                      "on-background": "#e5e2e1",
+                      "outline-variant": "#424754",
+                      "primary-container": "#4d8eff",
+                      "on-tertiary-fixed-variant": "#723600",
+                      "on-secondary-fixed-variant": "#005236",
+                      "surface-container-low": "#1c1b1b",
+                      "background": "#131313",
+                      "primary-fixed-dim": "#adc6ff",
+                      "error": "#ffb4ab",
+                      "tertiary-container": "#df7412",
+                      "inverse-primary": "#005ac2",
+                      "on-primary-fixed": "#001a42",
+                      "surface-container-high": "#2a2a2a",
+                      "secondary": "#4edea3",
+                      "outline": "#8c909f",
+                      "surface-container-highest": "#353534",
+                      "surface-container-lowest": "#0e0e0e",
+                      "surface-container": "#201f1f",
+                      "on-primary-container": "#00285d",
+                      "on-secondary": "#003824",
+                      "surface-tint": "#adc6ff",
+                      "secondary-fixed": "#6ffbbe",
+                      "on-error-container": "#ffdad6",
+                      "on-primary-fixed-variant": "#004395",
+                      "surface": "#131313",
+                      "error-container": "#93000a",
+                      "surface-variant": "#353534",
+                      "on-secondary-container": "#00311f",
+                      "tertiary": "#ffb786",
+                      "on-tertiary": "#502400",
+                      "surface-dim": "#131313",
+                      "on-secondary-fixed": "#002113",
+                      "secondary-container": "#00a572",
+                      "inverse-on-surface": "#313030",
+                      "tertiary-fixed-dim": "#ffb786",
+                      "on-error": "#690005"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.25rem",
+                      "lg": "0.5rem",
+                      "xl": "0.75rem",
+                      "full": "9999px"
+              },
+              "spacing": {
+                      "unit": "4px",
+                      "container-max": "1200px",
+                      "margin-mobile": "20px",
+                      "margin-desktop": "40px",
+                      "gutter": "16px"
+              },
+              "fontFamily": {
+                      "headline-lg": ["Inter"],
+                      "data-point": ["Geist"],
+                      "body-md": ["Inter"],
+                      "headline-lg-mobile": ["Inter"],
+                      "label-caps": ["Geist"],
+                      "display-lg": ["Inter"]
+              },
+              "fontSize": {
+                      "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "700"}],
+                      "data-point": ["24px", {"lineHeight": "32px", "fontWeight": "700"}],
+                      "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                      "headline-lg-mobile": ["28px", {"lineHeight": "34px", "fontWeight": "700"}],
+                      "label-caps": ["12px", {"lineHeight": "16px", "letterSpacing": "0.1em", "fontWeight": "600"}],
+                      "display-lg": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "800"}]
+              }
+            },
+          },
+        }
+    </script>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background text-on-background font-body-md selection:bg-primary selection:text-on-primary antialiased overflow-x-hidden">
+<!-- TopAppBar -->
+<header class="fixed top-0 w-full z-50 flex justify-between items-center px-margin-mobile h-16 bg-background/80 backdrop-blur-xl border-b border-primary/20">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary text-2xl" data-icon="fitness_center">fitness_center</span>
+<span class="text-headline-lg-mobile font-headline-lg-mobile font-extrabold text-primary tracking-tighter">GymMatch AI</span>
+</div>
+<a href="login.html" class="w-10 h-10 rounded-full bg-surface-container-high flex items-center justify-center border border-outline-variant hover:bg-surface-variant/10 transition-colors">
+    <span class="material-symbols-outlined text-on-surface-variant">person</span>
+</a>
+</header>
+<main class="pt-16 pb-24">
+<!-- Hero Section -->
+<section class="relative px-margin-mobile pt-12 pb-16 overflow-hidden">
+<!-- Background Glow -->
+<div class="absolute -top-24 -right-24 w-64 h-64 bg-primary/10 rounded-full blur-[100px]"></div>
+<div class="absolute top-1/2 -left-24 w-48 h-48 bg-secondary/10 rounded-full blur-[80px]"></div>
+<div class="relative z-10 flex flex-col items-center text-center">
+<div class="mb-6 inline-flex items-center px-3 py-1 rounded-full bg-primary/10 border border-primary/20">
+<span class="text-label-caps font-label-caps text-primary">Now Live in San Francisco</span>
+</div>
+<h1 class="font-display-lg text-headline-lg-mobile mb-6 leading-tight tracking-tight">
+                    Find Your Perfect <span class="text-gradient">Workout Partner</span> with AI
+                </h1>
+<p class="text-on-surface-variant text-body-md mb-10 max-w-[320px]">
+                    Our neural matching engine connects you with gym buddies based on your goals, schedule, and personality.
+                </p>
+<div class="flex flex-col w-full gap-4 px-4">
+<a href="login.html"
+class="bg-primary text-on-primary font-bold py-4 px-8 rounded-full shadow-[0_0_20px_rgba(173,198,255,0.3)] active:scale-95 transition-all text-center block">
+    Get Started
+</a>
+<href="login.html"
+class="border border-outline-variant text-on-surface font-bold py-4 px-8 rounded-full hover:bg-surface-variant/10 active:scale-95 transition-all text-center block">
+    Find My Buddy
+</a>
+</div>
+<!-- Hero Visual -->
+<div class="mt-16 w-full relative aspect-square rounded-[24px] overflow-hidden glass-card group">
+<div class="w-full h-full bg-cover bg-center" data-alt="A futuristic, high-tech fitness visualization showing two translucent humanoid figures training in a neon-lit, charcoal-colored gymnasium. The environment features glassmorphism panels with floating data metrics like heart rate and power output. The lighting is dominated by electric blue and neon green glows, creating an elite, performance-driven digital atmosphere." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuAho43Kfa0YD4csWr26EyBrPjODPwkJg0OIlx8Y8keA-D2Pyl_2qTLS62h_oTxesKgLoW-47VngZWiUtnePhJbKUH4dMrCueK04G4HHZbvNbZ-tJ308X6DzG3Xa8gf3yZlgGYMisoJ6tICM7LxQZbEPWsv5UekM6PfvSkaivMdrfwJQvpEVSSWFVjq59L_st4vst_GMfP88hzWGTwV5ZsG7H2-pK7UxNP8l12O2wF_f6d2rZ2fN1Vnc')"></div>
+<div class="absolute inset-0 bg-gradient-to-t from-background via-transparent to-transparent"></div>
+<div class="absolute bottom-6 left-6 right-6 p-4 glass-card rounded-xl border-secondary/20">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-full bg-secondary/20 flex items-center justify-center">
+<span class="material-symbols-outlined text-secondary" data-icon="smart_toy">smart_toy</span>
+</div>
+<div class="text-left">
+<p class="text-label-caps font-label-caps text-secondary">Neural Match Found</p>
+<p class="text-body-md font-bold text-on-surface">Alex, 98% Compatibility</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Feature Bento Grid (Mobile Column) -->
+<section class="px-margin-mobile py-12">
+<div class="mb-10">
+<h2 class="text-label-caps font-label-caps text-primary mb-2">Powered by Data</h2>
+<h3 class="text-headline-lg-mobile font-headline-lg-mobile">Elite Training Features</h3>
+</div>
+<div class="flex flex-col gap-4">
+<!-- Feature 1 -->
+<div class="glass-card p-6 rounded-[24px] glow-border transition-all">
+<div class="w-12 h-12 rounded-xl bg-primary/10 flex items-center justify-center mb-6">
+<span class="material-symbols-outlined text-primary text-3xl" data-icon="psychology">psychology</span>
+</div>
+<h4 class="text-headline-lg-mobile text-[20px] mb-2">AI Compatibility</h4>
+<p class="text-on-surface-variant text-body-md">Matches based on strength levels, temperament, and goal alignment.</p>
+</div>
+<!-- Feature 2 -->
+<div class="glass-card p-6 rounded-[24px] glow-border transition-all border-secondary/10">
+<div class="w-12 h-12 rounded-xl bg-secondary/10 flex items-center justify-center mb-6">
+<span class="material-symbols-outlined text-secondary text-3xl" data-icon="calendar_month">calendar_month</span>
+</div>
+<h4 class="text-headline-lg-mobile text-[20px] mb-2">Scheduling</h4>
+<p class="text-on-surface-variant text-body-md">Auto-sync calendars to find the perfect morning or evening slot.</p>
+</div>
+<!-- Feature 3 -->
+<div class="glass-card p-6 rounded-[24px] glow-border transition-all">
+<div class="w-12 h-12 rounded-xl bg-tertiary/10 flex items-center justify-center mb-6">
+<span class="material-symbols-outlined text-tertiary text-3xl" data-icon="chat_bubble">chat_bubble</span>
+</div>
+<h4 class="text-headline-lg-mobile text-[20px] mb-2">Private Chat</h4>
+<p class="text-on-surface-variant text-body-md">Coordinate workouts and share progress in a secure environment.</p>
+</div>
+<div class="grid grid-cols-2 gap-4">
+<!-- Feature 4 -->
+<div class="glass-card p-5 rounded-[24px] glow-border transition-all">
+<div class="w-10 h-10 rounded-lg bg-error/10 flex items-center justify-center mb-4">
+<span class="material-symbols-outlined text-error" data-icon="local_fire_department">local_fire_department</span>
+</div>
+<h4 class="text-label-caps font-label-caps mb-1">Streaks</h4>
+<p class="text-[12px] text-on-surface-variant leading-tight">Stay motivated together.</p>
+</div>
+<!-- Feature 5 -->
+<div class="glass-card p-5 rounded-[24px] glow-border transition-all">
+<div class="w-10 h-10 rounded-lg bg-primary-container/10 flex items-center justify-center mb-4">
+<span class="material-symbols-outlined text-primary-container" data-icon="query_stats">query_stats</span>
+</div>
+<h4 class="text-label-caps font-label-caps mb-1">Tracking</h4>
+<p class="text-[12px] text-on-surface-variant leading-tight">Sync shared PRs.</p>
+</div>
+</div>
+</div>
+</section>
+<!-- How It Works Timeline -->
+<section class="px-margin-mobile py-16 bg-surface-container-lowest">
+<h2 class="text-headline-lg-mobile font-headline-lg-mobile mb-12 text-center">Engineered Flow</h2>
+<div class="relative space-y-12 step-line">
+<!-- Step 1 -->
+<div class="relative flex gap-6 z-10">
+<div class="flex-shrink-0 w-10 h-10 rounded-full bg-primary flex items-center justify-center text-on-primary font-bold shadow-[0_0_15px_rgba(173,198,255,0.4)]">1</div>
+<div>
+<h4 class="text-body-md font-bold mb-1">Create Profile</h4>
+<p class="text-on-surface-variant text-body-md">Log your lifts, gym location, and preferred training style.</p>
+</div>
+</div>
+<!-- Step 2 -->
+<div class="relative flex gap-6 z-10">
+<div class="flex-shrink-0 w-10 h-10 rounded-full bg-surface-container-high border border-primary flex items-center justify-center text-primary font-bold">2</div>
+<div>
+<h4 class="text-body-md font-bold mb-1">AI Finds Match</h4>
+<p class="text-on-surface-variant text-body-md">Our neural network calculates compatibility scores across 50+ data points.</p>
+</div>
+</div>
+<!-- Step 3 -->
+<div class="relative flex gap-6 z-10">
+<div class="flex-shrink-0 w-10 h-10 rounded-full bg-surface-container-high border border-primary flex items-center justify-center text-primary font-bold">3</div>
+<div>
+<h4 class="text-body-md font-bold mb-1">Chat &amp; Schedule</h4>
+<p class="text-on-surface-variant text-body-md">Break the ice and lock in your first shared session in seconds.</p>
+</div>
+</div>
+<!-- Step 4 -->
+<div class="relative flex gap-6 z-10">
+<div class="flex-shrink-0 w-10 h-10 rounded-full bg-secondary flex items-center justify-center text-on-secondary font-bold shadow-[0_0_15px_rgba(78,222,163,0.4)]">4</div>
+<div>
+<h4 class="text-body-md font-bold mb-1">Stay Consistent</h4>
+<p class="text-on-surface-variant text-body-md">Level up together and track your combined growth over time.</p>
+</div>
+</div>
+</div>
+</section>
+<!-- Final CTA -->
+<section class="px-margin-mobile py-20 text-center">
+<div class="glass-card p-10 rounded-[32px] border-primary/30 relative overflow-hidden">
+<div class="absolute inset-0 bg-primary/5 -z-10"></div>
+<h2 class="text-headline-lg-mobile font-headline-lg-mobile mb-4">Ready to Peak?</h2>
+<p class="text-on-surface-variant mb-8">Join 5,000+ athletes finding their perfect match.</p>
+<a href="login.html"
+class="w-full bg-primary text-on-primary font-bold py-4 rounded-full shadow-lg active:scale-95 transition-all text-center block">
+    Start Your Journey
+</a>
+</div>
+</section>
+</main>
+<!-- Footer -->
+<footer class="bg-surface-container-lowest border-t border-outline-variant/10 px-margin-mobile pt-12 pb-32">
+<div class="flex flex-col gap-8">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary" data-icon="fitness_center">fitness_center</span>
+<span class="font-headline-lg-mobile text-[20px] font-extrabold tracking-tighter">GymMatch AI</span>
+</div>
+<div class="grid grid-cols-2 gap-8">
+<div class="flex flex-col gap-3">
+<h5 class="text-label-caps font-label-caps text-on-surface-variant opacity-60">Product</h5>
+<a class="text-body-md" href="#">Matching</a>
+<a class="text-body-md" href="#">Schedule</a>
+<a class="text-body-md" href="#">Stats</a>
+</div>
+<div class="flex flex-col gap-3">
+<h5 class="text-label-caps font-label-caps text-on-surface-variant opacity-60">Company</h5>
+<a class="text-body-md" href="#">About</a>
+<a class="text-body-md" href="#">Privacy</a>
+<a class="text-body-md" href="#">Support</a>
+</div>
+</div>
+<p class="text-label-caps font-label-caps text-on-surface-variant opacity-40 mt-4">© 2024 GymMatch AI Technologies.</p>
+</div>
+</footer>
+<!-- BottomNavBar -->
+<nav class="fixed bottom-0 w-full z-50 flex justify-around items-center px-4 pb-6 pt-3 bg-background/90 backdrop-blur-2xl border-t border-primary/10 rounded-t-xl shadow-2xl shadow-primary/20">
+<div class="flex flex-col items-center justify-center text-secondary font-bold scale-110 transform translate-y-[-2px] transition-all duration-300">
+<span class="material-symbols-outlined" data-icon="home">home</span>
+<span class="text-label-caps font-label-caps">Home</span>
+</div>
+<div class="flex flex-col items-center justify-center text-on-surface-variant/60 hover:text-primary transition-all">
+<span class="material-symbols-outlined" data-icon="handshake">handshake</span>
+<span class="text-label-caps font-label-caps">Buddy</span>
+</div>
+
+<a href="login.html" class="flex flex-col items-center justify-center text-on-surface-variant/60 hover:text-primary transition-all">
+    <span class="material-symbols-outlined">person</span>
+    <span class="text-label-caps font-label-caps">Profile</span>
+</a>
+
+<span class="material-symbols-outlined" data-icon="person">person</span>
+<span class="text-label-caps font-label-caps">Profile</span>
+</div>
+</nav>
+<script>
+        // Micro-interactions for scrolling effects
+        window.addEventListener('scroll', () => {
+            const header = document.querySelector('header');
+            if (window.scrollY > 20) {
+                header.classList.add('shadow-lg');
+                header.style.height = '60px';
+            } else {
+                header.classList.remove('shadow-lg');
+                header.style.height = '64px';
+            }
+        });
+
+        // Simple animation for the "Neural Match Found" card
+        setTimeout(() => {
+            const matchCard = document.querySelector('.glass-card.border-secondary\\/20');
+            if(matchCard) {
+                matchCard.classList.add('animate-pulse');
+                setTimeout(() => matchCard.classList.remove('animate-pulse'), 2000);
+            }
+        }, 1500);
+    </script>
+</body></html>

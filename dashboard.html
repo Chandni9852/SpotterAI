@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>GymMatch AI Dashboard</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&amp;family=Geist:wght@400;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                "on-surface-variant": "#c2c6d6",
+                "on-primary": "#002e6a",
+                "primary": "#adc6ff",
+                "inverse-surface": "#e5e2e1",
+                "primary-fixed": "#d8e2ff",
+                "tertiary-fixed": "#ffdcc6",
+                "on-tertiary-container": "#461f00",
+                "secondary-fixed-dim": "#4edea3",
+                "on-tertiary-fixed": "#311400",
+                "surface-bright": "#393939",
+                "on-surface": "#e5e2e1",
+                "on-background": "#e5e2e1",
+                "outline-variant": "#424754",
+                "primary-container": "#4d8eff",
+                "on-tertiary-fixed-variant": "#723600",
+                "on-secondary-fixed-variant": "#005236",
+                "surface-container-low": "#1c1b1b",
+                "background": "#131313",
+                "primary-fixed-dim": "#adc6ff",
+                "error": "#ffb4ab",
+                "tertiary-container": "#df7412",
+                "inverse-primary": "#005ac2",
+                "on-primary-fixed": "#001a42",
+                "surface-container-high": "#2a2a2a",
+                "secondary": "#4edea3",
+                "outline": "#8c909f",
+                "surface-container-highest": "#353534",
+                "surface-container-lowest": "#0e0e0e",
+                "surface-container": "#201f1f",
+                "on-primary-container": "#00285d",
+                "on-secondary": "#003824",
+                "surface-tint": "#adc6ff",
+                "secondary-fixed": "#6ffbbe",
+                "on-error-container": "#ffdad6",
+                "on-primary-fixed-variant": "#004395",
+                "surface": "#131313",
+                "error-container": "#93000a",
+                "surface-variant": "#353534",
+                "on-secondary-container": "#00311f",
+                "tertiary": "#ffb786",
+                "on-tertiary": "#502400",
+                "surface-dim": "#131313",
+                "on-secondary-fixed": "#002113",
+                "secondary-container": "#00a572",
+                "inverse-on-surface": "#313030",
+                "tertiary-fixed-dim": "#ffb786",
+                "on-error": "#690005"
+            },
+            "borderRadius": {
+                "DEFAULT": "0.25rem",
+                "lg": "0.5rem",
+                "xl": "0.75rem",
+                "full": "9999px"
+            },
+            "spacing": {
+                "unit": "4px",
+                "container-max": "1200px",
+                "margin-mobile": "20px",
+                "margin-desktop": "40px",
+                "gutter": "16px"
+            },
+            "fontFamily": {
+                "headline-lg": ["Inter"],
+                "data-point": ["Geist"],
+                "body-md": ["Inter"],
+                "headline-lg-mobile": ["Inter"],
+                "label-caps": ["Geist"],
+                "display-lg": ["Inter"]
+            },
+            "fontSize": {
+                "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "700"}],
+                "data-point": ["24px", {"lineHeight": "32px", "fontWeight": "700"}],
+                "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                "headline-lg-mobile": ["28px", {"lineHeight": "34px", "fontWeight": "700"}],
+                "label-caps": ["12px", {"lineHeight": "16px", "letterSpacing": "0.1em", "fontWeight": "600"}],
+                "display-lg": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "800"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .glass-card {
+            background: rgba(32, 31, 31, 0.4);
+            backdrop-filter: blur(24px);
+            border: 1px solid rgba(173, 198, 255, 0.1);
+        }
+        .ai-match-card {
+            background: linear-gradient(135deg, rgba(173, 198, 255, 0.15) 0%, rgba(78, 222, 163, 0.1) 100%);
+            border: 1px solid rgba(173, 198, 255, 0.3);
+            box-shadow: 0 0 20px rgba(173, 198, 255, 0.1);
+        }
+        .progress-ring-glow {
+            filter: drop-shadow(0 0 4px rgba(78, 222, 163, 0.5));
+        }
+        body {
+            background-color: #050505;
+            color: #e5e2e1;
+            font-family: 'Inter', sans-serif;
+            -webkit-font-smoothing: antialiased;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="pb-32">
+<!-- Top App Bar -->
+<header class="fixed top-0 w-full z-50 flex justify-between items-center px-margin-mobile h-16 bg-background/80 backdrop-blur-xl border-b border-primary/20">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary" data-icon="fitness_center">fitness_center</span>
+<span class="text-headline-lg-mobile font-headline-lg-mobile font-extrabold text-primary tracking-tighter">GymMatch AI</span>
+</div>
+<div class="w-10 h-10 rounded-full border-2 border-primary overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="Close-up portrait of a fit, professional male athlete in high-performance gym gear. The lighting is dramatic and futuristic, using neon blue and green rim lights against a dark, tech-inspired studio background. The aesthetic is clean, sharp, and high-end, matching the premium GymMatch AI brand." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBINYNdQ-KxF00rws7qK1d3ZNNA0wNUEi37oihNlfVqRITaKPTViv1dh41KZz_ujdHtnm0NRzP4rCci3bjQT1MKZO_cS_ZUYmrdVCuXqQ6zPhIWGEwdHhoEY4vEr1fFm6bJh8OyEZIe9Sji0vWtW_Vgk1W-f3jZpO-HZM3TkULXQtEgInlz11U6zlMuw-QNis0HGhQ2zfL1xyq801soVfB4y5OF2IoiqZ3EwOVxIRLTzuYPbDHAHM_e"/>
+</div>
+</header>
+<main class="pt-24 px-margin-mobile space-y-8">
+<!-- Welcome Header -->
+<section>
+<div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-secondary/10 border border-secondary/20 mb-3">
+<span class="material-symbols-outlined text-secondary text-[16px]" data-icon="notifications_active">notifications_active</span>
+<span class="font-label-caps text-label-caps text-secondary">MATCH REQUEST FROM SARAH</span>
+</div>
+<h1 class="font-headline-lg-mobile text-headline-lg-mobile">Hey, <span id="dash-name">Athlete</span>! <br/><span class="text-on-surface-variant font-normal">Ready for your workout?</span></h1>
+</section>
+<!-- Stats Grid (Bento Style) -->
+<section class="grid grid-cols-2 gap-4">
+<div class="glass-card p-4 rounded-xl flex flex-col justify-between h-32 relative overflow-hidden">
+<div class="absolute -right-2 -bottom-2 opacity-10">
+<span class="material-symbols-outlined text-8xl" data-icon="local_fire_department">local_fire_department</span>
+</div>
+<span class="font-label-caps text-label-caps text-on-surface-variant">ATTENDANCE STREAK</span>
+<div class="flex items-end gap-1">
+<span class="font-data-point text-display-lg text-secondary progress-ring-glow leading-none">12</span>
+<span class="font-label-caps text-label-caps text-secondary pb-2">DAYS</span>
+</div>
+</div>
+<div class="glass-card p-4 rounded-xl flex flex-col justify-between h-32">
+<span class="font-label-caps text-label-caps text-on-surface-variant">TOTAL WORKOUTS</span>
+<div>
+<span class="font-data-point text-display-lg text-primary leading-none">48</span>
+<p class="text-label-caps font-label-caps text-on-surface-variant mt-1">MONTH OF OCT</p>
+</div>
+</div>
+<div class="glass-card p-4 rounded-xl col-span-2 space-y-3">
+<div class="flex justify-between items-center">
+<span class="font-label-caps text-label-caps text-on-surface-variant">WEEKLY PROGRESS</span>
+<span class="font-label-caps text-label-caps text-primary">85% COMPLETE</span>
+</div>
+<div class="w-full bg-surface-variant/30 h-3 rounded-full overflow-hidden">
+<div class="h-full bg-gradient-to-r from-primary to-secondary w-[85%] rounded-full shadow-[0_0_8px_rgba(78,222,163,0.4)]"></div>
+</div>
+<div class="flex justify-between text-[10px] text-on-surface-variant/60 font-label-caps">
+<span>MON</span><span>TUE</span><span>WED</span><span>THU</span><span>FRI</span><span class="text-secondary font-bold">SAT</span><span>SUN</span>
+</div>
+</div>
+</section>
+<!-- Quick Actions Horizontal Scroll -->
+<section class="flex gap-4 overflow-x-auto pb-4 -mx-margin-mobile px-margin-mobile no-scrollbar">
+<button class="flex-shrink-0 flex items-center gap-3 bg-primary text-on-primary px-6 py-4 rounded-full font-label-caps active:scale-95 transition-all">
+<span class="material-symbols-outlined" data-icon="add_circle">add_circle</span>
+                LOG WORKOUT
+            </button>
+<button class="flex-shrink-0 flex items-center gap-3 bg-surface-container text-on-surface px-6 py-4 rounded-full font-label-caps border border-white/5 hover:bg-surface-variant transition-all">
+<span class="material-symbols-outlined" data-icon="event">event</span>
+                SCHEDULE
+            </button>
+<button class="flex-shrink-0 flex items-center gap-3 bg-surface-container text-on-surface px-6 py-4 rounded-full font-label-caps border border-white/5">
+<span class="material-symbols-outlined" data-icon="group">group</span>
+                BUDDIES
+            </button>
+</section>
+<!-- Today's Workout Card -->
+<section>
+<h2 class="font-label-caps text-label-caps text-on-surface-variant mb-4">TODAY'S SCHEDULE</h2>
+<div class="glass-card p-6 rounded-2xl relative overflow-hidden group">
+<div class="flex justify-between items-start mb-6">
+<div>
+<h3 class="font-headline-lg text-primary">Chest &amp; Triceps</h3>
+<p class="text-on-surface-variant font-body-md">Advanced Hypertrophy • 75 min</p>
+</div>
+<div class="bg-secondary-container/20 p-2 rounded-lg">
+<span class="material-symbols-outlined text-secondary" data-icon="timer">timer</span>
+</div>
+</div>
+<div class="space-y-4">
+<div class="flex items-center gap-4 text-on-surface/80">
+<span class="w-2 h-2 rounded-full bg-secondary"></span>
+<span class="font-body-md">Bench Press: 4 Sets x 8 Reps</span>
+</div>
+<div class="flex items-center gap-4 text-on-surface/80">
+<span class="w-2 h-2 rounded-full bg-secondary"></span>
+<span class="font-body-md">Incline DB Flyes: 3 Sets x 12 Reps</span>
+</div>
+<div class="flex items-center gap-4 text-on-surface/80">
+<span class="w-2 h-2 rounded-full bg-secondary"></span>
+<span class="font-body-md">Cable Pushdowns: 4 Sets x 15 Reps</span>
+</div>
+</div>
+<button class="mt-8 w-full py-4 rounded-xl border border-primary/30 text-primary font-label-caps bg-primary/5 hover:bg-primary/10 transition-colors">
+                    VIEW FULL DRILL
+                </button>
+</div>
+</section>
+<!-- AI Recommended Match -->
+<section>
+<div class="flex justify-between items-center mb-4">
+<h2 class="font-label-caps text-label-caps text-on-surface-variant uppercase tracking-widest">AI Top Match</h2>
+<span class="bg-primary/10 text-primary px-2 py-0.5 rounded text-[10px] font-bold">NEW INSIGHT</span>
+</div>
+<div class="ai-match-card rounded-2xl overflow-hidden" id="dash-match-card">
+<div class="flex">
+<div class="w-1/3 h-48 relative">
+<img class="w-full h-full object-cover" data-alt="Professional fitness portrait of a woman with an energetic smile, wearing high-tech charcoal and neon green athletic wear. She is in a modern, luxury gym setting with soft bokeh background lights. The overall feel is inspiring, elite, and high-performance, with a crisp digital aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBWADLNzaE4mAqcbFdSxhkYNWO7RDT8MY2aj_jOBGkj4XEEUp-wi0YLrmBv_bTjW0ArpOmXyRQyvgg23onvmHqronBO_FEpZRaGuOU7s-kltouuzHgWcZItQBbBXUk7QjX6lbTwV9Vf_-Y78xOqcVDtNdgUG8Ka2gOCSn63gEC_UiOyP3_07bYI6ZB42scliDGCACtDHZVm8p1NdcEzec7UfEHZ1c5PrUPJN6S7J_FEpCvzz4WW3Kw6"/>
+<div class="absolute bottom-0 left-0 w-full bg-secondary text-on-secondary text-center py-1 text-[10px] font-bold" id="dash-match-score">
+                            -- MATCH
+                        </div>
+</div>
+<div class="w-2/3 p-5 flex flex-col justify-between">
+<div>
+<h3 class="font-headline-lg-mobile text-primary leading-tight" id="dash-match-name">Finding your match...</h3>
+<p class="text-label-caps text-on-surface-variant mb-2" id="dash-match-sub">AI MATCHING • PLEASE WAIT</p>
+<p class="text-[13px] leading-relaxed text-on-surface-variant line-clamp-3" id="dash-match-reason">
+<span class="text-secondary font-bold">Why it's a match:</span> <span id="dash-match-reason-text">Our AI is scoring compatible workout partners for you.</span>
+                            </p>
+</div>
+<button class="w-full bg-primary text-on-primary py-2.5 rounded-lg font-label-caps active:scale-95 transition-all flex items-center justify-center gap-2" onclick="window.location.href='chat.html'">
+<span class="material-symbols-outlined text-[18px]" data-icon="chat">chat</span>
+                            SAY HI
+                        </button>
+</div>
+</div>
+</div>
+</section>
+</main>
+<!-- Bottom Navigation Bar -->
+<nav class="fixed bottom-0 w-full z-50 flex justify-around items-center px-4 pb-6 pt-3 bg-background/90 backdrop-blur-2xl border-t border-primary/10 shadow-2xl shadow-primary/20 rounded-t-xl">
+<a class="flex flex-col items-center justify-center text-secondary font-bold scale-110 transform translate-y-[-2px] duration-300" href="#">
+<span class="material-symbols-outlined" data-icon="home" style="font-variation-settings: 'FILL' 1;">home</span>
+<span class="text-label-caps font-label-caps mt-1">Home</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant/60 hover:text-primary transition-all" href="#">
+<span class="material-symbols-outlined" data-icon="handshake">handshake</span>
+<span class="text-label-caps font-label-caps mt-1">Buddy</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant/60 hover:text-primary transition-all" href="#">
+<span class="material-symbols-outlined" data-icon="calendar_today">calendar_today</span>
+<span class="text-label-caps font-label-caps mt-1">Schedule</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant/60 hover:text-primary transition-all" href="#">
+<span class="material-symbols-outlined" data-icon="insights">insights</span>
+<span class="text-label-caps font-label-caps mt-1">Stats</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant/60 hover:text-primary transition-all" href="#">
+<span class="material-symbols-outlined" data-icon="person">person</span>
+<span class="text-label-caps font-label-caps mt-1">Profile</span>
+</a>
+</nav>
+<!-- Lightweight Background Animation Layer -->
+<div class="fixed inset-0 pointer-events-none -z-10 opacity-30">
+<div class="absolute top-1/4 -right-20 w-64 h-64 bg-primary/20 rounded-full blur-[100px]"></div>
+<div class="absolute bottom-1/4 -left-20 w-64 h-64 bg-secondary/10 rounded-full blur-[100px]"></div>
+</div>
+<script src="script.js"></script>
+<script>
+        requireAuth();
+
+        // Populate greeting with the real logged-in user's name
+        document.getElementById('dash-name').textContent = getUserName() || 'Athlete';
+
+        // Fetch AI-ranked matches and show the top one
+        (async () => {
+            try {
+                const data = await apiFetch('/api/match');
+                const top = (data.matches || [])[0];
+                if (top) {
+                    document.getElementById('dash-match-name').textContent = `${top.name}, ${top.age}`;
+                    document.getElementById('dash-match-sub').textContent = `${(top.workout_types || []).join(', ').toUpperCase() || 'WORKOUT PARTNER'}`;
+                    document.getElementById('dash-match-reason-text').textContent = top.reason || '';
+                    document.getElementById('dash-match-score').textContent = `${top.score}% MATCH`;
+                } else {
+                    document.getElementById('dash-match-name').textContent = 'No matches yet';
+                    document.getElementById('dash-match-sub').textContent = '';
+                }
+            } catch (err) {
+                document.getElementById('dash-match-name').textContent = 'Matching unavailable';
+                document.getElementById('dash-match-sub').textContent = '';
+                document.getElementById('dash-match-reason-text').textContent = err.message || 'Could not reach the AI matching service.';
+            }
+        })();
+
+        // Micro-interaction: Active button states
+        document.querySelectorAll('button').forEach(btn => {
+            btn.addEventListener('mousedown', () => btn.classList.add('scale-95'));
+            btn.addEventListener('mouseup', () => btn.classList.remove('scale-95'));
+            btn.addEventListener('mouseleave', () => btn.classList.remove('scale-95'));
+        });
+
+        // Subtle parallax effect on cards
+        document.addEventListener('mousemove', (e) => {
+            const cards = document.querySelectorAll('.glass-card');
+            const x = (window.innerWidth / 2 - e.pageX) / 50;
+            const y = (window.innerHeight / 2 - e.pageY) / 50;
+            cards.forEach(card => {
+                card.style.transform = `rotateY(${x}deg) rotateX(${y}deg)`;
+            });
+        });
+    </script>
+</body></html>
